@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Public API Health Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <h2>API Health</h2>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-link active">Dashboard</a>
+        <a href="directory.html" class="nav-link">API Directory</a>
+        <a href="about.html" class="nav-link">About</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <header class="top-header">
+        <h1>Public API Health Dashboard</h1>
+      </header>
+
+      <main id="dashboard">
+        <!-- Statistics Section -->
+        <section class="stats-grid" aria-label="API Summary Statistics">
+          <div class="stat-card">
+            <span class="stat-label">Total APIs</span>
+            <strong class="stat-value" id="stat-total">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">HTTPS Supported</span>
+            <strong class="stat-value" id="stat-https">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Authentication Required</span>
+            <strong class="stat-value" id="stat-auth">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">CORS Supported</span>
+            <strong class="stat-value" id="stat-cors">0</strong>
+          </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="charts-section" aria-label="API Analytics Charts">
+          <div class="chart-card">
+            <h2>API Distribution</h2>
+            <canvas id="distribution-chart"></canvas>
+          </div>
+          <div class="chart-card">
+            <h2>Accessibility Statistics</h2>
+            <canvas id="accessibility-chart"></canvas>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

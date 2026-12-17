@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Directory | Public API Health Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <h2>API Health</h2>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-link">Dashboard</a>
+        <a href="directory.html" class="nav-link active">API Directory</a>
+        <a href="about.html" class="nav-link">About</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <header class="top-header">
+        <h1>API Directory</h1>
+        <div class="search-bar">
+          <input
+            type="search"
+            id="api-search"
+            placeholder="Search APIs by name or description..."
+            aria-label="Search APIs"
+          />
+        </div>
+      </header>
+
+      <main>
+        <!-- Filter & API Grid -->
+        <section id="directory" class="directory-section">
+          <div class="directory-header">
+            <h2>Browse Public APIs</h2>
+            <div class="filter-controls">
+              <label for="category-filter">Category:</label>
+              <select id="category-filter">
+                <option value="all">All Categories</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="api-list" class="api-grid">
+            <!-- API cards rendered dynamically by dashboard.js -->
+          </div>
+        </section>
+
+        <!-- Form to POST a new API to Supabase -->
+        <section class="add-api-section">
+          <h2>Add a New API</h2>
+          <form id="add-api-form">
+            <input type="text" id="api-name" placeholder="API Name" required />
+            <input type="text" id="api-category" placeholder="Category (e.g., Finance, Weather)" required />
+            <input type="url" id="api-link" placeholder="Documentation URL (https://...)" required />
+            <textarea id="api-description" placeholder="Short description of the API" required></textarea>
+
+            <label>
+              <input type="checkbox" id="api-https" checked /> HTTPS Supported
+            </label>
+
+            <select id="api-auth">
+              <option value="No">No Auth Required</option>
+              <option value="apiKey">API Key</option>
+              <option value="OAuth">OAuth</option>
+            </select>
+
+            <select id="api-cors">
+              <option value="Yes">CORS: Yes</option>
+              <option value="No">CORS: No</option>
+              <option value="Unknown">CORS: Unknown</option>
+            </select>
+
+            <button type="submit">Add API</button>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
