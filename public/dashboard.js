@@ -1,5 +1,3 @@
-// public/dashboard.js
-
 const SAMPLE_APIS = [
   {
     name: "Open Library",
@@ -76,6 +74,12 @@ async function checkExternalApi() {
     const response = await fetch("/api/external");
     if (!response.ok) return;
     const data = await response.json();
+    const count = Object.keys(data).length;
+
+    const badge = document.getElementById("external-count");
+    if (badge) {
+      badge.textContent = `${count} live currencies loaded from Frankfurter API`;
+    }
     console.log("External API data loaded:", data);
   } catch (err) {
     console.warn("External API check skipped:", err.message);
@@ -196,10 +200,30 @@ async function handleAddApi(event) {
 
     addApiForm.reset();
     await loadApiData(); // Reload list with the new entry
-    alert("API added successfully!");
+
+    if (typeof Swal !== "undefined") {
+      Swal.fire({
+        icon: "success",
+        title: "API Added!",
+        text: `${newEntry.name} has been saved to Supabase.`,
+        confirmButtonColor: "#7c3aed"
+      });
+    } else {
+      alert("API added successfully!");
+    }
   } catch (err) {
     console.error("POST Error:", err);
-    alert("Could not save API right now. Check your Supabase connection.");
+
+    if (typeof Swal !== "undefined") {
+      Swal.fire({
+        icon: "error",
+        title: "Oops!",
+        text: "Could not save API right now. Check your Supabase connection.",
+        confirmButtonColor: "#ec4899"
+      });
+    } else {
+      alert("Could not save API right now. Check your Supabase connection.");
+    }
   }
 }
 
