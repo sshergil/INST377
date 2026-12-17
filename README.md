@@ -29,7 +29,7 @@ A full-stack web application that monitors public API availability, HTTPS adopti
 ### Local Setup & Installation
 1. **Clone the repository:**
    ```bash
-   git clone [https://github.com/sshergil/INST377.git](https://github.com/sshergil/INST377.git)
-   cd INST377
+   git clone https://github.com/sshergil/INST377.git
+cd INST377 
 
-   
+
